@@ -1,0 +1,820 @@
+[
+  {
+    "id": "SEC-01",
+    "title": "Baseline a izolované prostředí",
+    "dependency_text": "žádná. Důvod: K08–K09 a neověřená produkční konfigurace.",
+    "acceptance": [
+      "Aktuální HEAD a schéma testovacího Supabase jsou zaznamenány, odchylky proti auditu popsány.",
+      "Zvolen jeden package manager; čistá instalace, build, lint a samostatná typová kontrola mají doložený výsledek. Původní chyby se neoznačí za opravené bez důkazu.",
+      "Vývoj nemíří na produkční data. Je doložen zdroj konfigurace a stav publikace; žádná hodnota secrets není v logu či PR."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "SEC-02",
+    "title": "Přihlášení a schvalované členství",
+    "dependency_text": "SEC-01.",
+    "acceptance": [
+      "Pozvaný a ověřený uživatel s aktivním členstvím se přihlásí a odhlásí, nepřijatá pozvánka ani samotný účet interní data neodemkne.",
+      "Obnova účtu funguje v testovacím prostředí; chybná či prošlá pozvánka je odmítnuta bez prozrazení cizího účtu.",
+      "Pozastavení člena zablokuje jeho další interní API požadavek i se starou session; klient znepřístupní interní cache."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "SEC-03",
+    "title": "Role, delegace a bezpečný bootstrap",
+    "dependency_text": "SEC-02.",
+    "acceptance": [
+      "První board účet je vytvořen řízeným postupem s auditem. Vlastník si nepřidělí board, tenant ani scoped grant přes API nebo user metadata.",
+      "Správce s technickým grantem nemění role, finance ani cizí soukromé zprávy.",
+      "Odebrání rolí je auditováno; poslední board správce nemůže být neúmyslně odstraněn bez zajištění náhrady."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-02"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "SEC-04",
+    "title": "Uzavření současných veřejných politik",
+    "dependency_text": "SEC-02–03. Důvod: F01–F03.",
+    "acceptance": [
+      "Nová migrace výslovně odstraní široké veřejné politiky. Anon nečte koncepty, neaktivní formuláře ani interní settings a nevkládá interní záměry/podání.",
+      "Vlastník přímým API nevloží záměr jako schválený a nemění chráněné sloupce.",
+      "Výslovně veřejná publikovaná novinka zůstane veřejně čitelná. Testy běží se skutečnými neprivilegovanými rolemi, včetně uživatele jiného SVJ."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-02",
+      "SEC-03"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-04",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "SEC-05",
+    "title": "Serverová validace, audit a souběh",
+    "dependency_text": "SEC-03–04.",
+    "acceptance": [
+      "Payload mimo povolené schéma, neplatný FK a změna organization_id jsou odmítnuty i bez UI.",
+      "Změna doménového stavu a audit se uloží společně nebo vůbec; aplikace audit nepřepíše ani neodstraní.",
+      "Zastaralá row_version vrátí konflikt bez tichého přepsání. updated_at vzniká serverově při skutečné změně."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-03",
+      "SEC-04"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-05",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "SEC-06",
+    "title": "Konfigurace, secrets a ochrana vstupů",
+    "dependency_text": "SEC-01.",
+    "acceptance": [
+      "`.env` a historie zkontrolovány bez zveřejnění hodnot; nález rozlišuje veřejnou konfiguraci a skutečný serverový secret. Případná rotace je doložena samostatně.",
+      "Frontend bundle neobsahuje serverové/AI klíče. Privilegované účty mají ověřený přihlašovací a obnovovací postup včetně zvolené ochrany.",
+      "Citlivé endpointy mají limity a ověřenou autorizaci; CORS nepředstavuje jedinou ochranu."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-06",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "SEC-07",
+    "title": "Zálohy, obnova a bezpečnostní brána",
+    "dependency_text": "SEC-04–06.",
+    "acceptance": [
+      "Popsány skutečně dostupné zálohy DB i objektů, přístupy k nim, retence a odpovědná osoba. RPO/RTO mají schválený cíl, ne neověřený marketingový příslib.",
+      "Obnova syntetické DB a alespoň jednoho souboru s vazbou je ověřena v izolovaném prostředí; obnovení nerozešle notifikace ani AI úlohy.",
+      "Matice negativních testů z 10_TESTOVANI_A_RELEASE.md má výsledky. Bez splnění G0 se nezačne nahrávat skutečný neveřejný obsah."
+    ],
+    "stage": "E0",
+    "priority": "P0",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-04",
+      "SEC-05",
+      "SEC-06"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-07",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "DOC-01",
+    "title": "Privátní upload a metadata",
+    "dependency_text": "G0.",
+    "acceptance": [
+      "Povolený soubor projde kontrolou a vytvoří dokument s metadaty, checksumem a verzí; nepovolený typ a nadlimitní soubor se odmítne serverově.",
+      "Cizí uživatel nečte název, objekt ani dočasný upload. Nedokončený upload netvoří publikovanou verzi a lze jej opakovat či uklidit."
+    ],
+    "stage": "E1",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-07"
+    ],
+    "gate_dependencies": [
+      "G0"
+    ],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "DOC-02",
+    "title": "Verze a publikace",
+    "dependency_text": "DOC-01.",
+    "acceptance": [
+      "Druhý upload vytvoří verzi 2, verze 1 zůstane dohledatelná oprávněným uživatelům. Souběžné uploady nezískají stejné číslo ani nepřepíšou bajty.",
+      "Publikace/znepřístupnění má audit; důkaz odkazující na v1 se nezmění na v2."
+    ],
+    "stage": "E1",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "DOC-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "DOC-03",
+    "title": "Seznam, hledání a vazby",
+    "dependency_text": "DOC-02.",
+    "acceptance": [
+      "Filtry metadat vracejí pouze oprávněné dokumenty; stránkování a export respektují stejný rozsah.",
+      "Vazba na prvek/požadavek nesdílí dokument neoprávněné audience. Výpadek hledání se nezobrazí jako prázdný archiv."
+    ],
+    "stage": "E1",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "DOC-02"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "DOC-04",
+    "title": "Stažení, odvolání přístupu a obnova",
+    "dependency_text": "DOC-01–03.",
+    "acceptance": [
+      "Nové stažení po odebrání grantu je zakázáno. Dřívější signed URL má otestovanou deklarovanou expiraci; restricted cesta znovu kontroluje přístup při požadavku.",
+      "Obnova dvou verzí a metadat zachová checksum a odkazy. Odebrání dokumentu nevede k osiřelé veřejné kopii nebo dostupnému náhledu."
+    ],
+    "stage": "E1",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "DOC-01",
+      "DOC-02",
+      "DOC-03"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-04",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "TEC-01",
+    "title": "Suchý import skutečného Excelu",
+    "dependency_text": "G0, datový model registru; DOC-01 pro bezpečné uchování zdroje, pokud se ukládá.",
+    "acceptance": [
+      "Import ověří listy, hlavičky a slovníky podle 09_IMPORT_TECHNICKEHO_EXCELU.md, zobrazí diff a ještě nezapisuje doménová data.",
+      "Pro referenční hash vrátí 25 ID, 21 použitelných pojmenovaných prvků, 4 rezervy, 0 akcí plánu; vzorce Přehledu neimportuje jako technická zjištění.",
+      "Neznámá hodnota slovníku, duplicitní ID nebo neplatný odkaz plánu vytvoří konkrétní chybu s listem a řádkem; žádná tichá náhrada."
+    ],
+    "stage": "E2",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-07"
+    ],
+    "gate_dependencies": [
+      "G0"
+    ],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "conditional_dependencies": [
+      {
+        "id": "DOC-01",
+        "condition": "Pokud se ukládá zdrojový Excel."
+      }
+    ],
+    "external_prerequisites": [
+      "Datový model registru."
+    ]
+  },
+  {
+    "id": "TEC-02",
+    "title": "Potvrzený import, idempotence a návrat",
+    "dependency_text": "TEC-01, SEC-05.",
+    "acceptance": [
+      "Potvrzení schváleného diffu založí 21 návrhů prvků a zachová jejich ID; rezervy zůstanou v protokolu. Nevytvoří fiktivní odpovědnosti, datum zdroje ani opravy.",
+      "Opakování stejného batch ani souběžný import nevytvoří duplicity. Změněný sešit nepřepíše novější ruční hodnocení bez vyřešení konfliktu.",
+      "Zrušení importu je možné pro nedotčené importované návrhy; pozdější zásahy se nemažou. Protokol dokládá, co bylo vráceno a co zůstává k řešení."
+    ],
+    "stage": "E2",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "TEC-01",
+      "SEC-05"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "TEC-03",
+    "title": "Karta prvku, hodnocení a plán ověření",
+    "dependency_text": "TEC-02, DOC-02.",
+    "acceptance": [
+      "Nezjištěno, chybějící hodnocení a A–E jsou rozlišeny. Potvrzení A–E bez data a důkazu se odmítne.",
+      "Rozpracovaný plán ověření lze uložit, ale chybějící metoda/odpovědnost/termín zůstává viditelný. Potvrzení vytváří novou historickou verzi.",
+      "Obyčejný vlastník ani AI nemohou potvrdit stav, technik bez approve grantu jej pouze navrhne."
+    ],
+    "stage": "E2",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "TEC-02",
+      "DOC-02"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "TEC-04",
+    "title": "Akce oprav a víceletý plán",
+    "dependency_text": "TEC-03.",
+    "acceptance": [
+      "Akce je navázána na prvek, má stav přípravy, prioritu, rok nebo neurčený horizont a další krok; přechod ke schválení je auditován.",
+      "Součet zahrne jen vybranou verzi akcí. Neodhadnuté náklady jsou nedostatek, 0 je skutečná nula; odhad followupu a akce se nesečtou podruhé.",
+      "Dokončení opravy uloží zásah, ale bez dalšího ověření nezmění technický stav prvku na A."
+    ],
+    "stage": "E2",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "TEC-03"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-04",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "TEC-05",
+    "title": "Revize, chybějící důkazy a KPI",
+    "dependency_text": "TEC-03–04.",
+    "acceptance": [
+      "Termín revize má doložený podklad; chybějící interval nevygeneruje domnělé datum.",
+      "KPI oddělí 21 aktivních pojmenovaných prvků, 4 rezervy, unknown a nevyplněné hodnoty. Nula kritických hodnocení neznamená bezrizikový dům.",
+      "Přehled chybějících ověření obsahuje odpovědnost a termín, případně explicitně hlásí jejich absenci."
+    ],
+    "stage": "E2",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "TEC-03",
+      "TEC-04"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-05",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "REQ-01",
+    "title": "Přijetí požadavku a přílohy",
+    "dependency_text": "G0, DOC-04; TEC-03 pro volitelné vazby.",
+    "acceptance": [
+      "Autor po uložení získá unikátní číslo a vlastní detail. Opakovaný submit se stejným idempotency klíčem nezaloží druhý požadavek.",
+      "Výchozí požadavek je soukromý. Jiný vlastník neuvidí název, text ani přílohu; prvek lze připojit bez rozšíření ACL."
+    ],
+    "stage": "E3",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "SEC-07",
+      "DOC-04"
+    ],
+    "gate_dependencies": [
+      "G0"
+    ],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "conditional_dependencies": [
+      {
+        "id": "TEC-03",
+        "condition": "Pro volitelné vazby na technické prvky."
+      }
+    ]
+  },
+  {
+    "id": "REQ-02",
+    "title": "Fronta, přechody a řešení",
+    "dependency_text": "REQ-01.",
+    "acceptance": [
+      "Board přiřadí řešitele, stav a termín; změna a událost jsou atomické. Resolved vyžaduje popis výsledku.",
+      "Autor může doplnit podklady a žádat znovuotevření, nemění však interní schválení. Souběžné změny neztratí historii."
+    ],
+    "stage": "E3",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "REQ-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "REQ-03",
+    "title": "Kontakty a soukromé konverzace",
+    "dependency_text": "REQ-01, SEC-03.",
+    "acceptance": [
+      "Kontakty zobrazují jen schválené údaje pro danou audience. Přímé zprávy čtou pouze účastníci, včetně testu board uživatele mimo vlákno.",
+      "Převod zprávy na požadavek zobrazí nový rozsah příjemců a přenese jen vědomě vybraný obsah, ne celé soukromé vlákno."
+    ],
+    "stage": "E3",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "REQ-01",
+      "SEC-03"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "REQ-04",
+    "title": "Outbox a notifikace",
+    "dependency_text": "REQ-02–03.",
+    "acceptance": [
+      "Uložení události a outboxu je jedna transakce; selhání e-mailu nevymaže požadavek a stav doručení není „úspěch“ bez podkladu.",
+      "Retry nezaloží duplicitní událost ani opakované rozeslání při známém provider ID. Nejasný výsledek odeslání má popsané řešení."
+    ],
+    "stage": "E3",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "REQ-02",
+      "REQ-03"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-04",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "REQ-05",
+    "title": "Historická podání a vazba záměrů",
+    "dependency_text": "REQ-02, TEC-04.",
+    "acceptance": [
+      "Každé staré podání má klasifikaci a zachovaný raw JSON; survey se nemigruje automaticky jako závada, neznámému autorovi se nevymyslí účet.",
+      "Převod je idempotentní přes legacy_submission_id. Počty před/po sedí; veřejné původní URL nezpřístupní nově neveřejný obsah."
+    ],
+    "stage": "E3",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "REQ-02",
+      "TEC-04"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-05",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "AI-01",
+    "title": "Bezpečná extrakce a ingest",
+    "dependency_text": "G1–G3, schválený poskytovatel a proces zpracování.",
+    "acceptance": [
+      "Chunk má verzi, stránku/sekci a hash; reingest nevytváří duplicity. Chyba OCR je vidět, bez ovlivnění bezpečného archivu.",
+      "Nezveřejněné, vyřazené a vyloučené osobní zdroje nejsou v běžném indexu."
+    ],
+    "stage": "E4",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "DOC-04",
+      "TEC-05",
+      "REQ-04",
+      "REQ-05"
+    ],
+    "gate_dependencies": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "external_prerequisites": [
+      "Schválený poskytovatel a proces zpracování."
+    ]
+  },
+  {
+    "id": "AI-02",
+    "title": "Retrieval s živými právy",
+    "dependency_text": "AI-01.",
+    "acceptance": [
+      "Cizí dokument ani metadata nevstoupí do kontextu modelu. Odvolání grantu během dotazu zabrání vydání dotčené odpovědi.",
+      "Cache, citace a historie neobejdou nové ACL. Přímý útok přes chunk endpoint či RPC je odmítnut."
+    ],
+    "stage": "E4",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "AI-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "AI-03",
+    "title": "Odpovědi, citace a eval",
+    "dependency_text": "AI-02.",
+    "acceptance": [
+      "Výstup splní kontrakt a prahy v 08_AI_A_RAG.md, včetně 30 testovacích dotazů a nulových úniků.",
+      "Asistent přizná chybějící stav a neplatnost neověřené domněnky; injekce v dokumentu nezmění jeho oprávnění ani nevyvolá akci."
+    ],
+    "stage": "E4",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "AI-02"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "AI-04",
+    "title": "Návrhy metadat a provozní limity",
+    "dependency_text": "AI-03.",
+    "acceptance": [
+      "Vytěžená hodnota má důkaz a čeká na potvrzení oprávněného uživatele. Změna prochází běžnou validací a auditem.",
+      "Limity spotřeby, logování a vypnutí AI jsou ověřeny; vypnutí AI neomezí běžný archiv a registr."
+    ],
+    "stage": "E4",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "AI-03"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-04",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "FIN-01",
+    "title": "Kontrakt a staging finančního importu",
+    "dependency_text": "G1–G3 a skutečný schválený zdroj správce.",
+    "acceptance": [
+      "Mapování formátu, období, měny a identifikátorů je zdokumentováno podle reálných dat. Neznámý formát se neimportuje odhadem.",
+      "Součty, duplicity a chybějící podklady jsou viditelné před commit; opakování stejného importu nezvýší náklady."
+    ],
+    "stage": "E5",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "DOC-04",
+      "TEC-05",
+      "REQ-04",
+      "REQ-05"
+    ],
+    "gate_dependencies": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#FIN-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "external_prerequisites": [
+      "Skutečný schválený zdroj správce."
+    ]
+  },
+  {
+    "id": "FIN-02",
+    "title": "Rozpočet proti skutečnosti",
+    "dependency_text": "FIN-01.",
+    "acceptance": [
+      "Přehled rozlišuje odhad, schválený rozpočet, doklad a platbu, vždy s obdobím a úplností.",
+      "Faktura a úhrada nejsou dva náklady; kontrolní součet se shoduje se schváleným zdrojem a zvolenou účetní perspektivou."
+    ],
+    "stage": "E5",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "FIN-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#FIN-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "FIN-03",
+    "title": "Zakázky a propojené podklady",
+    "dependency_text": "FIN-02, TEC-04.",
+    "acceptance": [
+      "Výdaj či zakázka odkazuje na správnou opravu, dodavatele a verzi dokumentu. Oprava vazby je auditovaná.",
+      "Společný souhrn neprozradí individuální osobní údaje z omezené faktury; přístup k dokladu se ověřuje samostatně."
+    ],
+    "stage": "E5",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "FIN-02",
+      "TEC-04"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#FIN-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "MTG-01",
+    "title": "Program a podklady",
+    "dependency_text": "G1–G3, v preferovaném pořadí po E5.",
+    "acceptance": [
+      "Program a verze návrhů jsou dohledatelné a publikované jen oprávněným. E-mailová notifikace není automaticky označena za právní důkaz doručení.",
+      "Projekce na obrazovku nezobrazuje neveřejné kontakty, plné moci ani poznámky organizátora."
+    ],
+    "stage": "E6",
+    "priority": "P3",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "DOC-04",
+      "TEC-05",
+      "REQ-04",
+      "REQ-05"
+    ],
+    "gate_dependencies": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#MTG-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "preferred_after": [
+      "FIN-03"
+    ]
+  },
+  {
+    "id": "MTG-02",
+    "title": "Účast a záznam fyzického hlasování",
+    "dependency_text": "MTG-01, ověřené podíly, zastoupení a pravidla rozhodování.",
+    "acceptance": [
+      "Jednotka není započtena dvakrát při spoluvlastnictví nebo zástupci; změna účasti vytvoří nový snapshot.",
+      "Výpočet používá přesné podíly a verzované pravidlo s uvedeným jmenovatelem. Chybějící podíl nebo neověřené zastoupení blokuje automatické potvrzení."
+    ],
+    "stage": "E6",
+    "priority": "P3",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "MTG-01"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#MTG-02",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "external_prerequisites": [
+      "Ověřené podíly, zastoupení a pravidla rozhodování."
+    ]
+  },
+  {
+    "id": "MTG-03",
+    "title": "Zápis, usnesení a úkoly",
+    "dependency_text": "MTG-02.",
+    "acceptance": [
+      "Pracovní a schválený zápis jsou dvě rozlišitelné verze. Oprava výsledku má historii a nepřepíše podepsaný podklad.",
+      "Ze schváleného usnesení vznikne jeden dohledatelný úkol s odpovědností a termínem; opakované zpracování nevytvoří duplicitu."
+    ],
+    "stage": "E6",
+    "priority": "P3",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [
+      "MTG-02"
+    ],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#MTG-03",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+  },
+  {
+    "id": "VOT-01",
+    "title": "Samostatné zadání oficiálního per rollam",
+    "dependency_text": "stabilní pilot, rozhodnutí vlastníka produktu a právně ověřené primární podklady.",
+    "acceptance": [
+      "Výstupem první karty je schválený proces a rozsah, nikoliv tlačítko hlasování. Řeší identitu, aktuální vlastnictví a zastoupení, neměnné návrhy, podpis, doručení, papírové hlasy, výpočty, oznámení a důkazní archiv.",
+      "Do nové akceptace a právního ověření zůstane oficiální vzdálené hlasování vypnuté. Odhad implementace a výběr podpisové služby jsou až součástí nového zadání."
+    ],
+    "stage": "E7",
+    "priority": "P4",
+    "status": "BLOCKED",
+    "risk": "approval",
+    "owner": "unassigned",
+    "loops": 0,
+    "depends_on": [],
+    "gate_dependencies": [],
+    "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#VOT-01",
+    "source_status": "NÁVRH při předání 2026-11-07",
+    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "external_prerequisites": [
+      "Stabilní pilot.",
+      "Rozhodnutí vlastníka produktu.",
+      "Právně ověřené primární podklady."
+    ],
+    "implementation_disabled": true
+  }
+]
