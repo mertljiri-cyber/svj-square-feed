@@ -1,6 +1,6 @@
 # SVJ Square Feed — produktový plán a backlog
 
-**Stav: IMPORT HISTORICKÉHO NÁVRHU z předání ze 7. listopadu 2026.**
+**Stav: IMPORT HISTORICKÉHO NÁVRHU z předání ze 7. listopadu 2026.** Audit proti kódu a aktuální prováděcí plán: [`audit-2026-12-02.md`](audit-2026-12-02.md) (2. 12. 2026), stavy karet v `board/tasks.json` jsou podle něj aktualizovány.
 Jde o převod původního plánu, nikoli o aktualizovaný audit implementace ani aktivaci vývoje.
 
 ## Jak číst novou desku

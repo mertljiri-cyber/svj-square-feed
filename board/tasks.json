@@ -10,7 +10,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "BLOCKED_HUMAN",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -18,8 +18,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně – částečně",
+    "audit_note": "Build, tsc, 159/159 testů OK; lint 3 starší chyby; bun.lockb i package-lock.json (nevybrán jeden PM); schéma testovacího Supabase nezaznamenáno.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)",
+    "blocked_reason": "Čeká na vstup Jirky – viz audit, sekce Pro Jirku."
   },
   {
     "id": "SEC-02",
@@ -32,7 +34,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -42,8 +44,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "invitations.test.ts, sec.test.ts T-SEC-05; obnova účtu v testovacím prostředí neověřena.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "SEC-03",
@@ -56,7 +59,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -66,8 +69,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "app.bootstrap_first_board, admin.test.ts (poslední board, delegace).",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "SEC-04",
@@ -80,7 +84,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -91,8 +95,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-04",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "migrace e0_close_public_policies, sec.test.ts T-SEC-01–04.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "SEC-05",
@@ -105,7 +110,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -116,8 +121,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-05",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "sec.test.ts T-SEC-06, row_version, atomický audit.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "SEC-06",
@@ -130,7 +136,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "BLOCKED_HUMAN",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -140,8 +146,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-06",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně – částečně",
+    "audit_note": "Test: serverový klíč není v bundle; kontrola .env/historie a případná rotace, ochrana privilegovaných účtů vyžadují Jirku.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)",
+    "blocked_reason": "Čeká na vstup Jirky – viz audit, sekce Pro Jirku."
   },
   {
     "id": "SEC-07",
@@ -154,7 +162,7 @@
     ],
     "stage": "E0",
     "priority": "P0",
-    "status": "BLOCKED",
+    "status": "BLOCKED_HUMAN",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -166,8 +174,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#SEC-07",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně – částečně",
+    "audit_note": "restore.test.ts T-OPS-01 (syntetická obnova); chybí popis skutečných záloh, retence, RPO/RTO a odpovědné osoby → G0 nedoložena.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)",
+    "blocked_reason": "Čeká na vstup Jirky – viz audit, sekce Pro Jirku."
   },
   {
     "id": "DOC-01",
@@ -179,7 +189,7 @@
     ],
     "stage": "E1",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -191,8 +201,9 @@
     ],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "documents.test.ts DOC-01.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "DOC-02",
@@ -204,7 +215,7 @@
     ],
     "stage": "E1",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -214,8 +225,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "documents.test.ts DOC-02.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "DOC-03",
@@ -227,7 +239,7 @@
     ],
     "stage": "E1",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -237,8 +249,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně",
+    "audit_note": "Hledání ilike + stránkování v Documents.tsx, RLS filtr testován; export a zobrazení výpadku hledání neověřeny.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "DOC-04",
@@ -250,7 +263,7 @@
     ],
     "stage": "E1",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -262,8 +275,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#DOC-04",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "documents.test.ts T-DOC-02, restore.test.ts archiv.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "TEC-01",
@@ -276,7 +290,7 @@
     ],
     "stage": "E2",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -288,8 +302,7 @@
     ],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "implementation_status": "Implementováno lokálně (syntetický sešit)",
     "conditional_dependencies": [
       {
         "id": "DOC-01",
@@ -298,7 +311,9 @@
     ],
     "external_prerequisites": [
       "Datový model registru."
-    ]
+    ],
+    "audit_note": "src/features/technical-import: suchý import nad mřížkou buněk, testy se syntetickým sešitem. Ověření referenčního hashe čeká na skutečný Excel.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "TEC-02",
@@ -311,7 +326,7 @@
     ],
     "stage": "E2",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "READY",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -322,8 +337,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "audit_note": "Jen statický JSON v src/data; DB tabulky registru neexistují.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "TEC-03",
@@ -347,8 +363,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno (pouze UI náhled s localStorage)",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "TechnicalAssetDetail/VerificationOverview ukládají plán jen v prohlížeči.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "TEC-04",
@@ -371,8 +389,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-04",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno (pouze UI náhled s localStorage)",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "RepairPlan.tsx bez backendu.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "TEC-05",
@@ -396,8 +416,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-05",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "REQ-01",
@@ -409,7 +431,7 @@
     ],
     "stage": "E3",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -422,14 +444,15 @@
     ],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
     "conditional_dependencies": [
       {
         "id": "TEC-03",
         "condition": "Pro volitelné vazby na technické prvky."
       }
-    ]
+    ],
+    "audit_note": "requests.test.ts T-REQ-01, request-evidence.test.ts.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "REQ-02",
@@ -441,7 +464,7 @@
     ],
     "stage": "E3",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -451,8 +474,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "requests.test.ts T-REQ-02; filtry fronty na nesloučené větvi feat/dum-spolu-workflows.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "REQ-03",
@@ -475,8 +499,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "Kontakty a soukromé konverzace v kódu nejsou.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "REQ-04",
@@ -488,7 +514,7 @@
     ],
     "stage": "E3",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -499,8 +525,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-04",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně – částečně",
+    "audit_note": "Outbox testován; worker pro skutečné odeslání a řešení nejasného výsledku chybí.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "REQ-05",
@@ -523,8 +550,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#REQ-05",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "Převod historických podání chybí; čeká na TEC-04.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "AI-01",
@@ -536,7 +565,7 @@
     ],
     "stage": "E4",
     "priority": "P2",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -553,11 +582,12 @@
     ],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "implementation_status": "Implementováno mimo pořadí brány",
     "external_prerequisites": [
       "Schválený poskytovatel a proces zpracování."
-    ]
+    ],
+    "audit_note": "Souborová wiki release (wiki-release-import.py, house_file_releases) místo chunků z archivu.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "AI-02",
@@ -569,7 +599,7 @@
     ],
     "stage": "E4",
     "priority": "P2",
-    "status": "BLOCKED",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -579,8 +609,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Testově ověřeno lokálně",
+    "audit_note": "ask-house*.test.ts, file-wiki-acl.test.ts: živá práva, odvolání během generování.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "AI-03",
@@ -602,8 +633,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně – částečně",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "Citace ověřeny; evaluační sada 30 dotazů a prahy z 08_AI_A_RAG.md chybí.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "AI-04",
@@ -625,8 +658,10 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#AI-04",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Implementováno lokálně – částečně",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_note": "Kvóta ask-house existuje; návrhy metadat chybí.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "FIN-01",
@@ -655,11 +690,12 @@
     ],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#FIN-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "implementation_status": "Nezahájeno",
     "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
     "external_prerequisites": [
       "Skutečný schválený zdroj správce."
-    ]
+    ],
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "FIN-02",
@@ -681,8 +717,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#FIN-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "FIN-03",
@@ -705,8 +742,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#FIN-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "MTG-01",
@@ -735,11 +773,12 @@
     ],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#MTG-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "implementation_status": "Nezahájeno",
     "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
     "preferred_after": [
       "FIN-03"
-    ]
+    ],
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "MTG-02",
@@ -761,11 +800,12 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#MTG-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "implementation_status": "Nezahájeno",
     "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
     "external_prerequisites": [
       "Ověřené podíly, zastoupení a pravidla rozhodování."
-    ]
+    ],
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "MTG-03",
@@ -787,8 +827,9 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#MTG-03",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány."
+    "implementation_status": "Nezahájeno",
+    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
     "id": "VOT-01",
@@ -808,13 +849,14 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#VOT-01",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "NEOVĚŘENO vůči aktuálním větvím",
+    "implementation_status": "Nezahájeno",
     "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
     "external_prerequisites": [
       "Stabilní pilot.",
       "Rozhodnutí vlastníka produktu.",
       "Právně ověřené primární podklady."
     ],
-    "implementation_disabled": true
+    "implementation_disabled": true,
+    "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   }
 ]

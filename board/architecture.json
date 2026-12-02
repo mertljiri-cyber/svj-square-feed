@@ -13,7 +13,7 @@
         "SEC-06",
         "SEC-07"
       ],
-      "note": "P0 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P0 · Audit 2026-12-02: SEC-02–05 ověřeno lokálně; SEC-01/06/07 čekají na Jirku → G0 nedoložena."
     },
     {
       "id": "E1",
@@ -25,7 +25,7 @@
         "DOC-03",
         "DOC-04"
       ],
-      "note": "P1 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P1 · Audit 2026-12-02: DOC-01–04 implementováno, lokálně testováno (PGlite)."
     },
     {
       "id": "E2",
@@ -38,7 +38,7 @@
         "TEC-04",
         "TEC-05"
       ],
-      "note": "P1 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P1 · Audit 2026-12-02: TEC-01 suchý import lokálně (syntetický sešit); TEC-02–05 bez backendu."
     },
     {
       "id": "E3",
@@ -51,7 +51,7 @@
         "REQ-04",
         "REQ-05"
       ],
-      "note": "P1 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P1 · Audit 2026-12-02: REQ-01/02 ověřeno lokálně, REQ-04 částečně, REQ-03/05 nezahájeno."
     },
     {
       "id": "E4",
@@ -63,7 +63,7 @@
         "AI-03",
         "AI-04"
       ],
-      "note": "P2 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P2 · Audit 2026-12-02: wiki + ask-house mimo pořadí bran; eval sada chybí."
     },
     {
       "id": "E5",
@@ -74,7 +74,7 @@
         "FIN-02",
         "FIN-03"
       ],
-      "note": "P2 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P2 · Historický návrh 2026-11-07; audit 2026-12-02: nezahájeno."
     },
     {
       "id": "E6",
@@ -85,7 +85,7 @@
         "MTG-02",
         "MTG-03"
       ],
-      "note": "P3 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P3 · Historický návrh 2026-11-07; audit 2026-12-02: nezahájeno."
     },
     {
       "id": "E7",
@@ -94,7 +94,7 @@
       "tasks": [
         "VOT-01"
       ],
-      "note": "P4 · Historický návrh 2026-11-07; stav implementace neověřen."
+      "note": "P4 · Historický návrh 2026-11-07; audit 2026-12-02: nezahájeno."
     }
   ],
   "edges": [
