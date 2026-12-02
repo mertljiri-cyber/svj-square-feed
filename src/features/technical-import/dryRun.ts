@@ -30,7 +30,7 @@ export interface DryRunResult {
   canCommit: boolean;
   findings: Finding[];
   assets: ParsedRow<RegisterField>[];
-  reserved: { externalId: string; row: number }[];
+  reserved: { externalId: string; row: number; hash: string }[];
   repairActions: ParsedRow<PlanField>[];
   diff: DiffEntry[];
   summary: {
@@ -183,7 +183,7 @@ export function dryRunImport(workbook: Workbook, existing: ExistingAsset[] = [])
   const planRows = plan && planOk ? parseRows(plan, PLAN_COLUMNS, findings) : [];
 
   const assets: ParsedRow<RegisterField>[] = [];
-  const reserved: { externalId: string; row: number }[] = [];
+  const reserved: { externalId: string; row: number; hash: string }[] = [];
   const seen = new Map<string, number>();
   let duplicateIds = 0;
   for (const r of registerRows) {
@@ -200,7 +200,7 @@ export function dryRunImport(workbook: Workbook, existing: ExistingAsset[] = [])
     }
     seen.set(id, r.row);
     const onlyId = REGISTER_COLUMNS.slice(1).every((c) => isEmpty(r.raw[c.column]));
-    if (onlyId) { reserved.push({ externalId: id, row: r.row }); continue; }
+    if (onlyId) { reserved.push({ externalId: id, row: r.row, hash: r.hash }); continue; }
     if (!r.values.name) {
       findings.push({ severity: "error", sheet: REGISTER_SHEET, row: r.row, column: "C", code: "name_missing", message: `Prvek ${id} má data, ale chybí název.` });
       continue;

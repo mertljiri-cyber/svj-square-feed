@@ -326,7 +326,7 @@
     ],
     "stage": "E2",
     "priority": "P1",
-    "status": "READY",
+    "status": "IN_REVIEW",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -337,8 +337,8 @@
     "gate_dependencies": [],
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-02",
     "source_status": "NÁVRH při předání 2026-11-07",
-    "implementation_status": "Nezahájeno",
-    "audit_note": "Jen statický JSON v src/data; DB tabulky registru neexistují.",
+    "implementation_status": "Testově ověřeno lokálně (PGlite)",
+    "audit_note": "Migrace 20261202100000_e2_technical_import.sql (registr, staging, commit, revert, delegace technical), supabase/tests/technical-import.test.ts 16/16. Neaplikováno do Supabase; typy Lovable negenerovány.",
     "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },
   {
@@ -352,7 +352,7 @@
     ],
     "stage": "E2",
     "priority": "P1",
-    "status": "BLOCKED",
+    "status": "READY",
     "risk": "approval",
     "owner": "unassigned",
     "loops": 0,
@@ -364,7 +364,6 @@
     "source": "src/svj-predani-2026-11-07/06_BACKLOG_A_AKCEPTACE.md#TEC-03",
     "source_status": "NÁVRH při předání 2026-11-07",
     "implementation_status": "Nezahájeno (pouze UI náhled s localStorage)",
-    "blocked_reason": "Import historického návrhu, nikoli aktivace. Před zahájením porovnat aktuální větve, určit vlastníka, odhad, cílové prostředí a ověřit schválení i vstupní brány.",
     "audit_note": "TechnicalAssetDetail/VerificationOverview ukládají plán jen v prohlížeči.",
     "audit_source": "audit 2026-12-02 (docs/audit-2026-12-02.md)"
   },

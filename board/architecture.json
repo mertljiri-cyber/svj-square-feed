@@ -38,7 +38,7 @@
         "TEC-04",
         "TEC-05"
       ],
-      "note": "P1 · Audit 2026-12-02: TEC-01 suchý import lokálně (syntetický sešit); TEC-02–05 bez backendu."
+      "note": "P1 · TEC-01 suchý import a TEC-02 DB import (staging/commit/revert) lokálně ověřeny; TEC-03–05 zbývají."
     },
     {
       "id": "E3",
