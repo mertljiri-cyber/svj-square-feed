@@ -845,6 +845,52 @@ export type Database = {
           },
         ]
       }
+      request_evidence: {
+        Row: {
+          document_id: string
+          linked_at: string
+          organization_id: string
+          request_id: string
+          version_id: string
+        }
+        Insert: {
+          document_id: string
+          linked_at?: string
+          organization_id: string
+          request_id: string
+          version_id: string
+        }
+        Update: {
+          document_id?: string
+          linked_at?: string
+          organization_id?: string
+          request_id?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "request_evidence_document_id_version_id_fkey"
+            columns: ["document_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "document_versions"
+            referencedColumns: ["document_id", "id"]
+          },
+          {
+            foreignKeyName: "request_evidence_organization_id_document_id_fkey"
+            columns: ["organization_id", "document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "request_evidence_organization_id_request_id_fkey"
+            columns: ["organization_id", "request_id"]
+            isOneToOne: false
+            referencedRelation: "requests"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
       requests: {
         Row: {
           asset_ref: string | null
@@ -1017,6 +1063,89 @@ export type Database = {
           },
         ]
       }
+      wiki_excerpts: {
+        Row: {
+          approved_at: string | null
+          body: string
+          document_id: string
+          id: string
+          note_key: string
+          organization_id: string
+          page: number
+          source_revision: string
+          version_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          body: string
+          document_id: string
+          id?: string
+          note_key: string
+          organization_id: string
+          page: number
+          source_revision: string
+          version_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          body?: string
+          document_id?: string
+          id?: string
+          note_key?: string
+          organization_id?: string
+          page?: number
+          source_revision?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wiki_excerpts_document_id_version_id_fkey"
+            columns: ["document_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "document_versions"
+            referencedColumns: ["document_id", "id"]
+          },
+          {
+            foreignKeyName: "wiki_excerpts_organization_id_document_id_fkey"
+            columns: ["organization_id", "document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      wiki_markdown_revisions: {
+        Row: {
+          content_sha256: string
+          imported_at: string
+          note_key: string
+          object_key: string | null
+          organization_id: string
+        }
+        Insert: {
+          content_sha256: string
+          imported_at?: string
+          note_key: string
+          object_key?: string | null
+          organization_id: string
+        }
+        Update: {
+          content_sha256?: string
+          imported_at?: string
+          note_key?: string
+          object_key?: string | null
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wiki_markdown_revisions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1030,6 +1159,10 @@ export type Database = {
       add_request_comment: {
         Args: { p_body: string; p_internal?: boolean; p_request_id: string }
         Returns: number
+      }
+      attach_request_evidence: {
+        Args: { p_request_id: string; p_version_id: string }
+        Returns: undefined
       }
       authorize_download: { Args: { p_version_id: string }; Returns: Json }
       begin_upload: {
@@ -1066,6 +1199,14 @@ export type Database = {
         Returns: number
       }
       complete_upload: { Args: { p_version_id: string }; Returns: Json }
+      consume_house_citation: {
+        Args: { p_organization_id: string }
+        Returns: undefined
+      }
+      consume_house_question: {
+        Args: { p_organization_id: string }
+        Returns: undefined
+      }
       create_document: {
         Args: {
           p_category: string
@@ -1098,6 +1239,7 @@ export type Database = {
         }
         Returns: Json
       }
+      get_house_file_release: { Args: { p_org: string }; Returns: Json }
       grant_document_access: {
         Args: { p_document_id: string; p_permission: string; p_user_id: string }
         Returns: string
@@ -1133,6 +1275,15 @@ export type Database = {
         }[]
       }
       my_context: { Args: never; Returns: Json }
+      publish_house_markdown: {
+        Args: {
+          p_key: string
+          p_markdown: string
+          p_org: string
+          p_title: string
+        }
+        Returns: string
+      }
       publish_version: {
         Args: {
           p_document_id: string
@@ -1140,6 +1291,10 @@ export type Database = {
           p_version_id: string
         }
         Returns: number
+      }
+      read_house_markdown: {
+        Args: { p_ids?: string[]; p_org: string; p_terms: string[] }
+        Returns: Json
       }
       request_people: {
         Args: { p_request_ids: string[] }
@@ -1166,6 +1321,14 @@ export type Database = {
       }
       revoke_role: { Args: { p_role_id: string }; Returns: undefined }
       revoke_scope: { Args: { p_grant_id: string }; Returns: undefined }
+      search_house_terms: {
+        Args: { p_organization_id: string; p_terms: string[] }
+        Returns: Json
+      }
+      search_wiki_sources: {
+        Args: { p_limit?: number; p_organization_id: string; p_query: string }
+        Returns: Json
+      }
       set_document_lifecycle: {
         Args: {
           p_document_id: string
@@ -1173,6 +1336,10 @@ export type Database = {
           p_to: string
         }
         Returns: number
+      }
+      set_house_file_release: {
+        Args: { p_manifest_sha256: string; p_org: string; p_release: string }
+        Returns: undefined
       }
       set_membership_status: {
         Args: {
@@ -1219,6 +1386,10 @@ export type Database = {
           p_title: string
         }
         Returns: number
+      }
+      withdraw_house_markdown: {
+        Args: { p_key: string; p_org: string }
+        Returns: undefined
       }
     }
     Enums: {

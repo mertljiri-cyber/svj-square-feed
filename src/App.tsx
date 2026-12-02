@@ -1,3 +1,4 @@
+import AskHouse from "./pages/AskHouse";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,6 +28,7 @@ import Login from "./pages/Login";
 import Members from "./pages/Members";
 import { AuthProvider } from "./features/auth/AuthProvider";
 import { RequireMember } from "./features/auth/RequireMember";
+import { FloatingHouseChat } from "./features/FloatingHouseChat";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +44,7 @@ const App = () => (
           <Route path="/technicky-prehled" element={<TechnicalRegister />} />
           <Route path="/technicky-prehled/:id" element={<TechnicalAssetDetail />} />
           <Route path="/plan-oprav" element={<RepairPlan />} />
+          {import.meta.env.VITE_SVJ_ASK_ENABLED !== "false" && <Route path="/zeptat-se" element={<AskHouse />} />}
           <Route path="/dokumenty" element={<Documents />} />
           <Route path="/dokumenty/:id" element={<DocumentDetail />} />
           <Route path="/pozadavky" element={<Requests />} />
@@ -61,6 +64,7 @@ const App = () => (
           <Route path="/formulare/:id" element={<RequireMember><FormDetail /></RequireMember>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <FloatingHouseChat />
       </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>
